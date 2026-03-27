@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cyber-green: #00e676;
+    --cyber-blue: #00b4ff;
+    --cyber-red: #ff1744;
+    --cyber-orange: #ff6d00;
+    --cyber-purple: #7c4dff;
+    --bg-primary: #020408;
+    --bg-secondary: #040b14;
+    --bg-card: #071422;
+    --bg-border: rgba(0, 230, 118, 0.15);
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #475569;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #00e676 #040b14;
+  }
+  *::-webkit-scrollbar { width: 6px; height: 6px; }
+  *::-webkit-scrollbar-track { background: #040b14; }
+  *::-webkit-scrollbar-thumb { background: #00e676; border-radius: 3px; }
+  *::-webkit-scrollbar-thumb:hover { background: #00b4ff; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #020408;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .cyber-card {
+    @apply bg-cyber-800 border border-cyber-green/20 rounded-lg;
+    box-shadow: 0 0 20px rgba(0, 230, 118, 0.05), inset 0 1px 0 rgba(0, 230, 118, 0.1);
+  }
+
+  .cyber-card:hover {
+    border-color: rgba(0, 230, 118, 0.35);
+    box-shadow: 0 0 30px rgba(0, 230, 118, 0.1);
+    transition: all 0.2s ease;
+  }
+
+  .cyber-button-primary {
+    @apply px-4 py-2 rounded font-semibold text-sm transition-all duration-200;
+    background: linear-gradient(135deg, #00e676, #00b4ff);
+    color: #020408;
+    box-shadow: 0 0 15px rgba(0, 230, 118, 0.3);
+  }
+  .cyber-button-primary:hover {
+    box-shadow: 0 0 25px rgba(0, 230, 118, 0.5);
+    transform: translateY(-1px);
+  }
+  .cyber-button-primary:active { transform: translateY(0); }
+
+  .cyber-button-secondary {
+    @apply px-4 py-2 rounded font-semibold text-sm transition-all duration-200;
+    background: transparent;
+    border: 1px solid rgba(0, 230, 118, 0.4);
+    color: #00e676;
+  }
+  .cyber-button-secondary:hover {
+    background: rgba(0, 230, 118, 0.1);
+    border-color: #00e676;
+    box-shadow: 0 0 15px rgba(0, 230, 118, 0.2);
+  }
+
+  .cyber-button-danger {
+    @apply px-4 py-2 rounded font-semibold text-sm transition-all duration-200;
+    background: transparent;
+    border: 1px solid rgba(255, 23, 68, 0.4);
+    color: #ff1744;
+  }
+  .cyber-button-danger:hover {
+    background: rgba(255, 23, 68, 0.1);
+    border-color: #ff1744;
+    box-shadow: 0 0 15px rgba(255, 23, 68, 0.2);
+  }
+
+  .cyber-input {
+    @apply w-full bg-cyber-900 border border-cyber-green/20 rounded px-3 py-2 text-sm text-slate-200 placeholder-slate-600 outline-none transition-all duration-200;
+    font-family: 'Inter', sans-serif;
+  }
+  .cyber-input:focus {
+    border-color: rgba(0, 230, 118, 0.5);
+    box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.1);
+  }
+
+  .cyber-badge {
+    @apply px-2 py-0.5 rounded text-xs font-semibold font-mono uppercase tracking-wider;
+  }
+  .badge-green { @apply cyber-badge bg-emerald-950 text-emerald-400 border border-emerald-500/30; }
+  .badge-red { @apply cyber-badge bg-red-950 text-red-400 border border-red-500/30; }
+  .badge-orange { @apply cyber-badge bg-orange-950 text-orange-400 border border-orange-500/30; }
+  .badge-blue { @apply cyber-badge bg-blue-950 text-blue-400 border border-blue-500/30; }
+  .badge-purple { @apply cyber-badge bg-purple-950 text-purple-400 border border-purple-500/30; }
+  .badge-yellow { @apply cyber-badge bg-yellow-950 text-yellow-400 border border-yellow-500/30; }
+  .badge-gray { @apply cyber-badge bg-slate-900 text-slate-400 border border-slate-600/30; }
+
+  .scan-line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e676, transparent);
+    animation: scan 3s linear infinite;
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  .text-cyber-green { color: #00e676; }
+  .text-cyber-blue { color: #00b4ff; }
+  .text-cyber-red { color: #ff1744; }
+  .text-cyber-orange { color: #ff6d00; }
+
+  .stat-number {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    background: linear-gradient(135deg, #00e676, #00b4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hash-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: #00e676;
+    background: rgba(0, 230, 118, 0.05);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 230, 118, 0.2);
+    word-break: break-all;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 transition-all duration-200 cursor-pointer;
+  }
+  .sidebar-link:hover {
+    @apply bg-cyber-700 text-slate-200;
+  }
+  .sidebar-link.active {
+    background: rgba(0, 230, 118, 0.1);
+    color: #00e676;
+    border: 1px solid rgba(0, 230, 118, 0.25);
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.1);
+  }
+
+  .severity-critical { @apply text-red-400 bg-red-950/50 border-red-500/30; }
+  .severity-high { @apply text-orange-400 bg-orange-950/50 border-orange-500/30; }
+  .severity-medium { @apply text-yellow-400 bg-yellow-950/50 border-yellow-500/30; }
+  .severity-low { @apply text-blue-400 bg-blue-950/50 border-blue-500/30; }
+  .severity-info { @apply text-slate-400 bg-slate-900/50 border-slate-600/30; }
+
+  .table-cyber {
+    @apply w-full text-sm;
+  }
+  .table-cyber thead tr {
+    @apply border-b border-cyber-green/20;
+  }
+  .table-cyber thead th {
+    @apply text-left py-3 px-4 text-xs font-semibold uppercase tracking-widest text-slate-500 font-mono;
+  }
+  .table-cyber tbody tr {
+    @apply border-b border-slate-800/50 hover:bg-cyber-700/30 transition-colors duration-150;
+  }
+  .table-cyber tbody td {
+    @apply py-3 px-4 text-slate-300;
+  }
+
+  .progress-bar {
+    @apply h-1.5 rounded-full bg-cyber-900 overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: linear-gradient(90deg, #00e676, #00b4ff);
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(0, 230, 118, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 230, 118, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}

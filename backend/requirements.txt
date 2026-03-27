@@ -1,0 +1,42 @@
+# ── Core API Framework ────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9
+aiofiles==23.2.1
+httpx==0.27.0
+
+# ── Database ──────────────────────────────────────────────────
+sqlalchemy==2.0.31
+alembic==1.13.2
+
+# ── Auth & Security ───────────────────────────────────────────
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# ── Pydantic (settings + validation) ─────────────────────────
+pydantic==2.8.2
+pydantic-settings==2.3.4
+
+# ── Forensic: File Analysis ───────────────────────────────────
+pillow==10.4.0
+pypdf==4.3.1
+python-docx==1.1.2
+pefile==2023.2.7
+
+# ── Forensic: Report Generation ───────────────────────────────
+reportlab==4.2.2
+
+# ── Forensic: Network Analysis ────────────────────────────────
+scapy==2.5.0
+
+# ── Forensic: Crypto / Hashing ───────────────────────────────
+pycryptodome==3.20.0
+
+# ── Logging ───────────────────────────────────────────────────
+structlog==24.4.0
+bcrypt==4.0.1
+
+# ── Optional (install manually if needed) ────────────────────
+# yara-python==4.5.1        # pip install yara-python
+# pytsk3==20231205          # pip install pytsk3  (needs libewf)
+# python-magic==0.4.27      # pip install python-magic
